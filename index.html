@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Право в веб-дизайне – практическое занятие (преподаватель)</title>
+<style>
+:root{
+  --navy:#12213D; --blue:#1F4E9A; --deep:#14305C; --sky:#9DBBE6;
+  --ink:#1B2436; --text:#3B475C; --muted:#6B7486; --line:#D5DAE1;
+  --soft:#ECEEF0; --bg:#F4F5F7; --red:#A3352B; --green:#2E6B4F; --amber:#8A5A0B;
+  --amber-bg:#FBF4E6; --red-bg:#F8ECEA; --green-bg:#EAF3EE; --blue-bg:#EEF3FB;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 "Golos Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{color:var(--ink);line-height:1.25;margin:0}
+h2{font-size:28px;margin-bottom:6px}
+h3{font-size:21px;margin:0 0 10px}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--blue)}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:6px}
+
+/* header */
+.hero{background:var(--navy);color:#fff;padding:56px 24px 44px}
+.hero .in{max-width:1000px;margin:0 auto}
+.hero .kicker{color:var(--sky)}
+.hero h1{color:#fff;font-size:44px;font-weight:600;margin:10px 0 14px}
+.hero p{color:#C9D3E4;max-width:720px;font-size:18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badge{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;font-size:14px;color:#E3E9F3}
+.badge.mode{background:#fff;color:var(--navy);font-weight:600;border-color:#fff}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1000px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--text);font-size:14px;padding:6px 12px;border-radius:6px}
+nav.top a:hover{background:var(--soft);color:var(--ink)}
+nav.top a b{color:var(--blue);font-weight:600;margin-right:4px}
+
+main{max-width:1000px;margin:0 auto;padding:28px 16px 80px}
+section.part{background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 36px;margin:0 0 28px}
+.part-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.part-head .lead{color:var(--muted);margin:4px 0 0}
+.time{flex:none;text-align:right}
+.time .min{font-size:26px;font-weight:600;color:var(--blue);line-height:1}
+.time .lbl{font-size:12px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:500}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.small{padding:5px 12px;font-size:13px}
+.time .btn{margin-top:8px}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:600;font-size:14px}
+td.n{white-space:nowrap;color:var(--blue);font-weight:600;width:1%}
+
+/* boxes */
+.box{border-radius:10px;padding:16px 20px;margin:14px 0}
+.box.info{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.box.warn{background:var(--amber-bg);border-left:4px solid var(--amber)}
+.tnote{background:var(--amber-bg);border:1px solid #E8D3A8;border-left:5px solid var(--amber);border-radius:10px;padding:16px 20px;margin:16px 0}
+.tnote>.tl{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--amber);margin-bottom:8px}
+.tnote h4:first-of-type{margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 8px;vertical-align:1px}
+.tag.ok{background:var(--green-bg);color:var(--green)}
+.tag.no{background:var(--red-bg);color:var(--red)}
+.tag.mid{background:var(--amber-bg);color:var(--amber)}
+
+/* project card */
+.project{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.project div{border-top:1px solid var(--line);padding-top:8px}
+.project b{display:block;color:var(--ink);font-size:14px}
+
+/* case */
+.case{border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin:22px 0;page-break-inside:avoid}
+.case-top{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.case-no{font-size:40px;font-weight:600;color:var(--sky);line-height:1}
+.case-top .kicker{margin:0}
+.q{background:var(--soft);border-radius:8px;padding:14px 18px 6px 18px;margin-top:14px}
+.q b.t{display:block;color:var(--ink);margin-bottom:6px}
+.chat{background:#F7F9FC;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:15px}
+.chat p{margin:4px 0}
+.chat .who{font-weight:600;color:var(--ink)}
+.chat .d{color:var(--muted);font-size:13px}
+.contract{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0;background:#FCFCFD;font-family:Georgia,"Times New Roman",serif;font-size:15.5px}
+.contract .cn{font-family:"Golos Text",system-ui,sans-serif;font-weight:600;color:var(--blue);margin-right:6px}
+
+/* quiz */
+.quiz ol{padding-left:0;list-style:none;counter-reset:q}
+.quiz li.qq{counter-increment:q;border-top:1px solid var(--line);padding:14px 0 10px;margin:0}
+.quiz li.qq>p{font-weight:600;color:var(--ink);margin-bottom:8px}
+.quiz li.qq>p:before{content:counter(q) ". ";color:var(--blue)}
+.quiz label{display:block;padding:6px 10px;border-radius:6px;cursor:pointer;margin:2px 0;border:1px solid transparent}
+.quiz label:hover{background:var(--soft)}
+.quiz input{margin-right:8px}
+.quiz label.right{background:var(--green-bg);border-color:#BFD9C9}
+.quiz label.wrong{background:var(--red-bg);border-color:#E7C3BE}
+.quiz .ex{display:none;font-size:14.5px;color:var(--text);background:var(--blue-bg);border-radius:6px;padding:8px 12px;margin-top:6px}
+.quiz .ex.show{display:block}
+.score{font-size:20px;font-weight:600;color:var(--ink);margin-left:14px}
+
+/* mockup Глина */
+.mock-wrap{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start;margin:16px 0}
+.mock{border:1px solid #CFC6BA;border-radius:10px;overflow:hidden;background:#FBF7F1;font-size:14px;color:#3D2E24;position:relative}
+.mock .bar{background:#E9E3DA;padding:7px 12px;font-size:12px;color:#8A7F72}
+.mock .bar span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#D3C9BB;margin-right:4px}
+.g-head{background:#7A3E22;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.g-logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.g-logo i{display:inline-block;width:18px;height:22px;background:#E9B58F;border-radius:40% 40% 30% 30%/30% 30% 50% 50%}
+.g-nav{display:flex;gap:16px;font-size:13px}
+.g-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:18px}
+.g-photo{height:150px;border-radius:8px;background:linear-gradient(160deg,#D9A27C,#9C5A35);position:relative;overflow:hidden}
+.g-photo:after{content:"";position:absolute;left:38%;bottom:-10px;width:70px;height:90px;background:#6E3A20;border-radius:45% 45% 20% 20%}
+.g-h{font-size:19px;font-weight:700;color:#5A2A14;margin:0 0 6px;line-height:1.25}
+.g-dates{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.g-date{background:#fff;border:1px solid #E0D3C3;border-radius:6px;padding:4px 8px;font-size:12px}
+.g-date s{color:#A3352B;text-decoration:none;font-weight:700;font-size:11px;margin-left:4px}
+.g-form{background:#fff;margin:0 18px 16px;border:1px solid #E5DACB;border-radius:8px;padding:14px 16px}
+.g-form .fh{font-weight:700;margin-bottom:8px}
+.g-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-in{border:1px solid #D9D2C9;border-radius:6px;padding:7px 9px;color:#C4C4C4;font-size:13px;margin-bottom:8px;background:#fff}
+.g-in.err{border:2px solid #D2382B}
+.g-check{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:4px 0 10px}
+.g-box{flex:none;width:15px;height:15px;border-radius:3px;background:#7A3E22;color:#fff;font-size:11px;line-height:15px;text-align:center;margin-top:2px}
+.g-btn{display:inline-block;background:#C0622F;color:#fff;font-weight:700;border-radius:6px;padding:8px 20px}
+.g-reviews{display:flex;gap:10px;padding:0 18px 14px}
+.g-rev{flex:1;background:#fff;border:1px solid #E5DACB;border-radius:8px;padding:8px 10px;font-size:12.5px;display:flex;gap:8px}
+.g-ava{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#C9A78D,#8E6A52)}
+.g-pop{position:absolute;z-index:4;right:28px;top:104px;background:#fff;border:1px solid #E0D3C3;border-radius:8px;padding:8px 26px 8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.g-pop .x{position:absolute;right:4px;top:3px;width:16px;height:16px;font-size:11px;line-height:16px;text-align:center;color:#8A7F72}
+.g-cookie{background:#3D2E24;color:#F3E9DD;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;font-size:12.5px}
+.g-cookie .acc{background:#E9873F;color:#fff;font-weight:700;border-radius:6px;padding:7px 18px;font-size:14px}
+.g-cookie .set{font-size:10px;color:#9C8C7C;text-decoration:underline}
+.adban{width:300px;height:250px;border-radius:8px;background:linear-gradient(150deg,#B65A2C,#7A3E22);color:#fff;position:relative;overflow:hidden;font-size:14px}
+.adban .mark{position:absolute;left:10px;top:10px;font-size:10px;color:#F2DCCB}
+.adban .cta{position:absolute;left:8px;top:6px;background:#fff;color:#7A3E22;font-weight:700;border-radius:6px;padding:7px 16px;font-size:14px}
+.adban .ah{position:absolute;left:14px;bottom:52px;font-size:22px;font-weight:700;line-height:1.15}
+.adban .as{position:absolute;left:14px;bottom:20px;font-size:13px;color:#F2DCCB}
+.adban .vase{position:absolute;right:18px;top:52px;width:70px;height:92px;background:#E9B58F;border-radius:45% 45% 22% 22%}
+.cap{font-size:13px;color:var(--muted);margin-top:6px}
+.mk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:#D7263D;color:#fff;font:700 12px/1 "Golos Text",system-ui,sans-serif;padding:0 5px;margin:0 3px;vertical-align:middle;box-shadow:0 0 0 2px #fff}
+.codebox{background:#1E2533;color:#D7DEEA;border-radius:8px;padding:10px 14px;font:13px/1.5 ui-monospace,Consolas,monospace;margin-top:12px;overflow-x:auto}
+
+/* own project */
+.check-table td:nth-child(3){width:170px}
+.check-table select,.lic input,.check-table input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:5px 7px;width:100%;background:#fff}
+.lic td{padding:5px}
+.lic td:last-child{width:34px}
+.del{border:0;background:none;color:var(--red);font-size:18px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+
+/* timer */
+#timer{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 8px 28px rgba(0,0,0,.25);display:none;min-width:190px}
+#timer .tt{font-size:12px;color:var(--sky)}
+#timer .tv{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+#timer.over .tv{color:#FF9C8F}
+#timer button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:3px 9px;font-size:12px;margin-right:4px}
+
+.plan td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+
+@media (max-width:760px){
+  section.part{padding:22px 18px}
+  .hero h1{font-size:32px}
+  .project,.mock-wrap,.g-hero{grid-template-columns:1fr}
+}
+@media print{
+  nav.top,#timer,.btn,.toolbar,.no-print{display:none!important}
+  body{background:#fff}
+  section.part{border:0;padding:0;page-break-before:always}
+  .hero{padding:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mock,.adban,.tnote,.mk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body class="teacher">
+
+<header class="hero"><div class="in">
+  <div class="kicker">Практическое занятие · Дисциплина «Веб-дизайн»</div>
+  <h1>Право в веб-дизайне: кейсы и задачи</h1>
+  <p>Применяем материал лекции к новому проекту – сайту мастерской керамики «Глина». Авторское право, лицензии, товарные знаки, требования к сайту и договор с заказчиком.</p>
+  <div class="badges">
+    <span class="badge mode">Версия для преподавателя</span>
+    
+    <span class="badge">90 минут</span>
+    <span class="badge">Мини-группы по 3-4 человека</span>
+    <span class="badge">Квиз · 6 кейсов · 3 задания</span>
+  </div>
+</div></header>
+
+<nav class="top"><div class="in">
+  <a href="#teacher"><b>0</b>Методика</a>
+  <a href="#start"><b>·</b>Старт</a>
+  <a href="#quiz"><b>1</b>Квиз</a>
+  <a href="#cases"><b>2</b>Кейсы</a>
+  <a href="#tasks"><b>3</b>Задания</a>
+  <a href="#own"><b>3.3</b>Мой проект</a>
+  <a href="#finish"><b>4</b>Итоги</a>
+</div></nav>
+
+<main>
+
+
+<section class="part" id="teacher">
+  <div class="part-head">
+    <div><div class="kicker">Для преподавателя</div><h2>Методический паспорт занятия</h2>
+    <p class="lead">Эта часть есть только в версии для преподавателя. Ключи и комментарии ниже выделены жёлтым.</p></div>
+  </div>
+
+  <h3>Цель и планируемые результаты</h3>
+  <p>Цель занятия – перенести нормы из лекции на новую ситуацию и отработать решения, которые дизайнер принимает сам: выбор ресурса и лицензии, оформление формы и баннера, формулировки договора, действия при нарушении.</p>
+  <p>После занятия студент умеет</p>
+  <ul>
+    <li>определять, кому принадлежит исключительное право на макет, исходя из текста договора;</li>
+    <li>отличать допустимое использование чужого ресурса от нарушения условий лицензии и предлагать исправление;</li>
+    <li>оценивать риски названия и логотипа до регистрации товарного знака и отличать вдохновение от двойника;</li>
+    <li>находить в интерфейсе нарушения требований о персональных данных, рекламе, русском языке и доступности;</li>
+    <li>формулировать ключевые условия договора на дизайн и планировать действия при копировании работы.</li>
+  </ul>
+
+  <h3>План занятия</h3>
+  <table class="plan">
+    <tr><th>Время</th><th>Этап</th><th>Форма работы</th><th>Что делает преподаватель</th></tr>
+    <tr><td>0-5</td><td>Старт, деление на группы, раздача кейсов</td><td>Фронтально</td><td>Напоминает сквозной проект лекции, представляет «Глину», объявляет правила работы с кейсами</td></tr>
+    <tr><td>5-15</td><td>1. Квиз-разминка (12 вопросов)</td><td>Индивидуально, 6 мин + разбор 4 мин</td><td>Запускает таймер, затем разбирает вопросы, где больше всего ошибок</td></tr>
+    <tr><td>15-30</td><td>2. Кейсы – подготовка</td><td>Мини-группы, 1 кейс на группу</td><td>Ходит по группам, задаёт наводящие вопросы, не даёт готовых ответов</td></tr>
+    <tr><td>30-55</td><td>2. Кейсы – выступления и разбор</td><td>6 выступлений по 3 мин + 1 мин вопросов</td><td>Дополняет по ключу, фиксирует баллы по критериям</td></tr>
+    <tr><td>55-67</td><td>3.1. Перепишите договор</td><td>Пары</td><td>Собирает 2-3 варианта формулировок, показывает модельные</td></tr>
+    <tr><td>67-75</td><td>3.2. Пять минут редактора</td><td>Индивидуально</td><td>Быстрая проверка вслух</td></tr>
+    <tr><td>75-85</td><td>3.3. Мой проект – аудит по чек-листу</td><td>Индивидуально или в паре с соседом</td><td>Консультирует, в конце спрашивает 2-3 студентов о находках</td></tr>
+    <tr><td>85-90</td><td>4. Итоги, рефлексия, домашнее задание</td><td>Фронтально</td><td>Подводит итоги, объясняет домашнее задание</td></tr>
+  </table>
+
+  <h3>Подготовка</h3>
+  <ul>
+    <li>Студенческую версию этого файла заранее разместить в Moodle или вывести на экран. Студентам нужен доступ к ней с ноутбука или телефона: в квизе и в задании 3.3 есть интерактивные элементы.</li>
+    <li>Попросить студентов взять с собой один свой проект (лекция, слайд 55). Тем, у кого проекта нет, в задании 3.3 предложить макет из кейса 5.</li>
+    <li>Таймер в правом нижнем углу запускается кнопкой рядом с каждым этапом. Его удобно показывать на проекторе.</li>
+  </ul>
+
+  <h3>Организация работы с кейсами</h3>
+  <table>
+    <tr><th>Размер группы</th><th>Как распределить</th></tr>
+    <tr><td>20-24 студента</td><td>6 мини-групп по 3-4 человека, каждая получает один кейс. Выступают все шесть групп.</td></tr>
+    <tr><td>12-18 студентов</td><td>4-5 групп. Кейсы 1 и 6 объединить в один (оба про договор), кейс 2 при нехватке времени дать на дом.</td></tr>
+    <tr><td>до 10 студентов</td><td>3 группы по 2 кейса: 1+6, 2+4, 3+5. Подготовка 20 мин, выступления по 6 мин, задание 3.2 сократить до двух пунктов.</td></tr>
+  </table>
+  <p>Кейсы 3 и 5 самые объёмные. Группе достаточно разобрать 6-8 пунктов, остальное преподаватель добавляет по ключу.</p>
+
+  <h3>Критерии оценивания выступления по кейсу</h3>
+  <table>
+    <tr><th>Критерий</th><th>0 баллов</th><th>1 балл</th><th>2 балла</th></tr>
+    <tr><td>Квалификация ситуации</td><td>Ситуация не определена</td><td>Определена частично</td><td>Названы все правовые вопросы кейса</td></tr>
+    <tr><td>Опора на норму</td><td>Нормы не названы</td><td>Норма названа без связи с фактами</td><td>Норма применена к фактам кейса</td></tr>
+    <tr><td>Практическое решение</td><td>Нет решения</td><td>Общее решение («обратиться к юристу»)</td><td>Конкретные действия дизайнера и заказчика</td></tr>
+    <tr><td>Ответы на вопросы</td><td>Не ответили</td><td>Ответили частично</td><td>Ответили с аргументацией</td></tr>
+  </table>
+  <p>Максимум – 8 баллов. Квиз – до 12 баллов, его можно учитывать как входной контроль.</p>
+</section>
+
+
+<section class="part" id="start">
+  <div class="part-head">
+    <div><div class="kicker">Старт · 0-5 минута</div><h2>Знакомьтесь: мастерская «Глина»</h2>
+    <p class="lead">На лекции мы разбирали сайт пекарни «Колосок». Сегодня – новый проект, на котором вы применяете ту же теорию самостоятельно.</p></div>
+    <div class="time"><div class="min">5</div><div class="lbl">минут</div><button class="btn small" data-timer="5" data-name="Старт">Таймер</button></div>
+  </div>
+
+  <div class="project">
+    <div><b>Заказчик</b>Вера Ковалёва, индивидуальный предприниматель. Мастерская делает керамическую посуду, продаёт её через сайт и проводит мастер-классы для взрослых и детей.</div>
+    <div><b>Логотип</b>Нарисован в 2025 году фрилансером Дмитрием Орловым – по просьбе Веры в мессенджере.</div>
+    <div><b>Сайт</b>В 2026 году его проектирует дизайнер Марина Белова: интернет-магазин, запись на мастер-классы, блог. Есть английская версия для покупателей из ЕС.</div>
+    <div><b>Планы</b>Зарегистрировать товарный знак, открыть кофейню при мастерской, запустить рекламу в соцсетях.</div>
+  </div>
+  <p style="margin-top:16px">Все люди, компании и номера в материалах вымышлены. Нормы приведены по состоянию на ноябрь 2026 года, как в лекции. Решения кейсов – учебные; в реальном проекте договор и спорные вопросы проверяет юрист.</p>
+
+  
+
+  
+  <div class="tnote"><span class="tl">Преподавателю</span>
+    <p>Вступительная реплика (1 мин). «На лекции мы прошли пять слоёв сайта на примере пекарни. Сегодня вы будете консультантами мастерской керамики. Каждая группа получает одну проблему Веры и через 15 минут объясняет остальным, что делать и на какую норму опереться».</p>
+    <p>Правило выступления, которое стоит произнести вслух: ситуация – норма – решение. Ответ «нужно обратиться к юристу» без конкретных действий оценивается в 1 балл.</p>
+  </div>
+  
+</section>
+
+<!-- ============ КВИЗ ============ -->
+<section class="part" id="quiz">
+  <div class="part-head">
+    <div><div class="kicker">Часть 1 · 5-15 минута</div><h2>Квиз-разминка</h2>
+    <p class="lead">12 вопросов по лекции. Выберите один ответ в каждом вопросе.</p></div>
+    <div class="time"><div class="min">10</div><div class="lbl">минут</div><button class="btn small" data-timer="6" data-name="Квиз">Таймер 6 мин</button></div>
+  </div>
+  <div class="quiz" id="quizBox"><ol id="quizList"></ol></div>
+  
+  
+  <div class="tnote"><span class="tl">Разбор квиза</span>
+    <p>Правильные ответы отмечены зелёным, под каждым вопросом – пояснение со ссылкой на норму и слайд лекции. На разбор 4 минуты, поэтому подробно останавливайтесь на 2-3 вопросах, где ошиблось больше всего студентов. Обычно это вопросы 3 (лицензия вместо отчуждения), 6 (desktop-лицензия шрифта) и 9 (форма согласия).</p>
+  </div>
+  
+</section>
+
+<!-- ============ КЕЙСЫ ============ -->
+<section class="part" id="cases">
+  <div class="part-head">
+    <div><div class="kicker">Часть 2 · 15-55 минута</div><h2>Кейсы</h2>
+    <p class="lead">Каждая мини-группа получает один кейс. 15 минут на подготовку, затем выступление – 3 минуты и 1 минута на вопросы.</p></div>
+    <div class="time"><div class="min">40</div><div class="lbl">минут</div><button class="btn small" data-timer="15" data-name="Кейсы: подготовка">Таймер 15 мин</button><br><button class="btn small ghost" data-timer="4" data-name="Выступление группы">Выступление 4 мин</button></div>
+  </div>
+
+  <div class="box info"><b>Структура ответа.</b> 1) Что происходит с точки зрения права. 2) Какая норма это регулирует. 3) Что конкретно сделать дизайнеру и заказчику. Ответ «обратиться к юристу» без конкретных шагов не засчитывается как решение.</div>
+
+  <!-- КЕЙС 1 -->
+  <article class="case" id="case1">
+    <div class="case-top"><div class="case-no">1</div><div><div class="kicker">Авторское право · права на макет</div><h3>Логотип, заказанный в мессенджере</h3></div></div>
+    <p>В 2025 году Вера попросила знакомого фрилансера Дмитрия нарисовать логотип. Письменного договора нет, есть только переписка.</p>
+    <div class="chat">
+      <p><span class="who">Вера</span> <span class="d">12 марта 2025</span><br>Дима, нарисуй логотип для вывески и сайта мастерской. Плачу 15 000.</p>
+      <p><span class="who">Дмитрий</span> <span class="d">20 марта 2025</span><br>Готово, PNG и SVG во вложении. Реквизиты для перевода ниже.</p>
+      <p><span class="who">Вера</span> <span class="d">20 марта 2025</span><br>Перевела, спасибо!</p>
+    </div>
+    <p>Прошёл год. Вера хочет: (а) зарегистрировать логотип как товарный знак; (б) печатать его на коробках и кружках, которые продаёт; (в) поручить Марине «освежить» логотип – изменить цвет и упростить рисунок. Тем временем Дмитрий разместил логотип в портфолио и выставил его на продажу на стоке «как готовый логотип для мастерской».</p>
+    <div class="q"><b class="t">Вопросы</b><ol>
+      <li>Кому принадлежит исключительное право на логотип? Почему?</li>
+      <li>Какие из планов Веры (а, б, в) она может выполнить без участия Дмитрия?</li>
+      <li>Вправе ли Дмитрий показывать логотип в портфолио? Продавать его на стоке?</li>
+      <li>Что Вере нужно сделать сейчас? Какой способ передачи прав подходит и что обязательно записать в договоре?</li>
+    </ol></div>
+    
+    <div class="tnote"><span class="tl">Ключ к кейсу 1</span>
+      <h4>1. Правообладатель</h4>
+      <p>Исключительное право осталось у Дмитрия. Права не переходят вместе с оплатой и передачей файлов, только так, как записано в договоре (слайд 9). Слов об отчуждении в переписке нет. Если переписку признают договором, по п. 3 ст. 1233 ГК РФ это лицензионный договор, а способы использования, прямо не названные в нём, не считаются предоставленными (п. 1 ст. 1235). Вера получила в лучшем случае право использовать логотип на вывеске и сайте.</p>
+      <p>Для обсуждения. Договор об отчуждении и лицензионный договор заключаются в письменной форме (п. 2 ст. 1234, п. 2 ст. 1235 ГК РФ). Можно ли считать переписку письменной формой, решает суд с учётом обстоятельств. Студентам достаточно отметить, что позиция Веры слабая в любом случае.</p>
+      <h4>2. Планы Веры</h4>
+      <table>
+        <tr><th>План</th><th>Оценка</th><th>Почему</th></tr>
+        <tr><td>(а) товарный знак</td><td><span class="tag no">Риск</span></td><td>По п. 9 ст. 1483 ГК РФ знак, воспроизводящий произведение без согласия правообладателя, не регистрируется; если зарегистрируют, Дмитрий может оспорить (слайд 27).</td></tr>
+        <tr><td>(б) печать на товарах</td><td><span class="tag no">Нельзя</span></td><td>Этот способ использования в переписке не назван (п. 1 ст. 1235).</td></tr>
+        <tr><td>(в) переработка</td><td><span class="tag no">Нельзя</span></td><td>Переработка – отдельный способ использования (пп. 9 п. 2 ст. 1270 ГК РФ), разрешения на неё нет. Кроме того, у автора есть право на неприкосновенность произведения.</td></tr>
+      </table>
+      <h4>3. Действия Дмитрия</h4>
+      <p>Портфолио – да: он автор и правообладатель. Продажа на стоке формально возможна: лицензионный договор предполагается простым (неисключительным), если в нём не сказано иное (п. 2 ст. 1236 ГК РФ). Для Веры это главный аргумент, почему нужно урегулировать права: её логотип может появиться у другой мастерской.</p>
+      <h4>4. Решение</h4>
+      <p>Заключить с Дмитрием письменный договор об отчуждении исключительного права (ст. 1234): формулировка «отчуждает исключительное право на логотип в полном объёме», момент перехода – после оплаты, цена – доплата за отчуждение; отдельно – право Дмитрия на показ в портфолио. До регистрации знака проверить сходство в реестрах ФИПС (см. кейс 4). Логотип для фирменного стиля – классический случай отчуждения (слайд 45).</p>
+      <h4>Типичные ошибки студентов</h4>
+      <ul><li>«Вера заплатила, значит логотип её».</li><li>Путают логотип и товарный знак: «логотип уже охраняется, регистрировать не нужно».</li><li>Считают, что Дмитрий «не имеет права» на портфолио, раз заказ оплачен.</li></ul>
+    </div>
+    
+  </article>
+
+  <!-- КЕЙС 2 -->
+  <article class="case" id="case2">
+    <div class="case-top"><div class="case-no">2</div><div><div class="kicker">Авторское право · нейросети</div><h3>«Северные птицы»: четыре иллюстрации из нейросети</h3></div></div>
+    <p>Для новой коллекции посуды «Северные птицы» Марина делает четыре иллюстрации для сайта и рассылки. Часть покупателей живёт в Финляндии и Германии, у сайта есть английская версия.</p>
+    <table>
+      <tr><th>Иллюстрации</th><th>Как сделаны</th></tr>
+      <tr><td>№ 1 и № 2</td><td>Один запрос «скандинавские птицы, керамика, акварель», первые понравившиеся варианты без изменений. Бесплатный тариф сервиса.</td></tr>
+      <tr><td>№ 3 и № 4</td><td>Эскиз композиции от руки, около 40 запросов, коллаж из фрагментов, ручная дорисовка перьев и цвета. Марина ведёт журнал: даты, запросы, номера вариантов, версии файлов. Платный тариф.</td></tr>
+    </table>
+    <p>Через месяц Вера находит иллюстрацию № 1 на упаковке у другой мастерской, а иллюстрацию № 3 – на сайте интернет-магазина посуды.</p>
+    <div class="q"><b class="t">Вопросы</b><ol>
+      <li>Какие из четырёх иллюстраций, вероятно, охраняются авторским правом в России и в США? Почему?</li>
+      <li>Что Вера может предпринять в отношении упаковки с иллюстрацией № 1 и сайта с иллюстрацией № 3?</li>
+      <li>Что Марина должна была проверить и сделать до сдачи работы?</li>
+      <li>Нужно ли что-то менять в английской версии сайта для покупателей из ЕС?</li>
+    </ol></div>
+    
+    <div class="tnote"><span class="tl">Ключ к кейсу 2</span>
+      <h4>1. Охрана</h4>
+      <p>№ 1 и № 2 – творческого вклада человека почти нет. В США такое изображение не охраняется (отчёт Бюро авторского права 2025 года: одного запроса недостаточно). В России автором может быть только гражданин (ст. 1228, 1257 ГК РФ), охрана под вопросом. № 3 и № 4 – вклад человека очевиден и задокументирован: эскиз, отбор, коллаж, дорисовка. Аналогия – Zarya of the Dawn (охраняется подбор и компоновка, дорисованное человеком) и российское дело о дипфейк-ролике, где нейросеть признана инструментом (слайд 13).</p>
+      <h4>2. Действия Веры</h4>
+      <p>По № 1 защититься очень трудно – именно это практическое следствие «пути А» из лекции. По № 3 позиция сильная: зафиксировать нарушение (нотариальный осмотр, веб-архив), собрать журнал Марины и исходники, направить претензию, при отказе – суд (слайды 49-50). Кто подаёт претензию, зависит от договора: если исключительное право перешло к Вере – Вера, если нет – Марина (связь с кейсом 6).</p>
+      <h4>3. Что должна была сделать Марина</h4>
+      <ul><li>Прочитать условия сервиса: разрешено ли коммерческое использование на бесплатном тарифе.</li><li>Вести журнал для всех иллюстраций, а не только для № 3 и № 4.</li><li>Сообщить Вере, где использован ИИ, и предупредить о слабой охране № 1 и № 2 – или отказаться от них.</li></ul>
+      <h4>4. Английская версия для ЕС</h4>
+      <p>Студенты ответят по слайду 11: AI Act, ст. 50, маркировка ИИ-контента с 2 августа 2026 года. Уточнение для разбора: ст. 50 прежде всего обязывает поставщиков систем ИИ делать машиночитаемую маркировку результатов, а для тех, кто публикует контент, прямая обязанность раскрытия установлена в основном для дипфейков и для текстов о вопросах, представляющих общественный интерес. Стилизованные иллюстрации птиц дипфейком не являются, поэтому прямой обязанности у мастерской, скорее всего, нет. Рекомендация лекции – честно сообщать об использовании ИИ – остаётся хорошей практикой, а правила в этой области быстро меняются.</p>
+      <h4>Вопрос-провокация</h4>
+      <p>«Если № 1 не охраняется, значит, Марина тоже могла взять чужую ИИ-картинку с сайта конкурента?» – Нет: Марина не знает, как та картинка создана и нет ли в ней вклада человека; к тому же копирование может быть недобросовестной конкуренцией.</p>
+    </div>
+    
+  </article>
+
+  <!-- КЕЙС 3 -->
+  <article class="case" id="case3">
+    <div class="case-top"><div class="case-no">3</div><div><div class="kicker">Лицензии</div><h3>Паспорт ресурсов сайта за неделю до запуска</h3></div></div>
+    <p>Марина собрала список всего, что использовано на сайте «Глины». Решите по каждой строке: <span class="tag ok">можно</span>, <span class="tag mid">можно при условии</span> или <span class="tag no">нельзя</span>. Для каждой проблемной строки предложите исправление.</p>
+    <table>
+      <tr><th>№</th><th>Ресурс</th><th>Что известно</th></tr>
+      <tr><td class="n">1</td><td>Шрифт заголовков «Гончар»</td><td>Куплена desktop-лицензия. Шрифт подключён на сайт через <code>@font-face</code>.</td></tr>
+      <tr><td class="n">2</td><td>Шрифт текста Golos Text</td><td>Google Fonts, лицензия OFL. Подключён ссылкой на <code>fonts.googleapis.com</code>.</td></tr>
+      <tr><td class="n">3</td><td>Фото мастера за гончарным кругом</td><td>Найдено в поиске картинок, автор неизвестен.</td></tr>
+      <tr><td class="n">4</td><td>Фото кружек на главной</td><td>Wikimedia Commons, CC BY 4.0. Подпись под фото: «Фото из интернета».</td></tr>
+      <tr><td class="n">5</td><td>Фото для статьи блога «Как ухаживать за керамикой»</td><td>Лицензия CC BY-NC, автор указан правильно.</td></tr>
+      <tr><td class="n">6</td><td>Фото покупательницы с вазой</td><td>Фотобанк, royalty-free, есть модельный релиз. Планируется также на этикетку коробки тиражом 300 штук.</td></tr>
+      <tr><td class="n">7</td><td>Иконки «Доставка», «Оплата», «Подарок»</td><td>Бесплатный набор, на странице мелким шрифтом: «free for personal use». Ссылки на автора нет.</td></tr>
+      <tr><td class="n">8</td><td>Фоновое видео на главной</td><td>Видео снимала Вера сама. Музыка – популярный трек, скачанный из стримингового сервиса.</td></tr>
+      <tr><td class="n">9</td><td>Библиотека слайдера</td><td>Лицензия MIT. При сборке комментарий <code>/*! … */</code> с лицензией удалён ради уменьшения файла.</td></tr>
+      <tr><td class="n">10</td><td>Платная тема для конструктора</td><td>Куплена лицензия на один сайт. Демо-фото из темы оставлены на странице «О нас». Вера хочет на той же теме сделать второй сайт – для кофейни.</td></tr>
+    </table>
+    <div class="q"><b class="t">Задание группе</b><ol>
+      <li>Оцените каждую строку и предложите исправление.</li>
+      <li>Составьте для 3 любых строк запись в таблицу лицензий проекта: ресурс – источник – лицензия – ограничения – подтверждение (какой файл и с какой датой).</li>
+      <li>Какая из ошибок, по-вашему, наиболее опасна для заказчика и почему?</li>
+    </ol></div>
+    
+    <div class="tnote"><span class="tl">Ключ к кейсу 3</span>
+      <table>
+        <tr><th>№</th><th>Оценка</th><th>Почему и как исправить</th></tr>
+        <tr><td class="n">1</td><td><span class="tag no">Нельзя</span></td><td>Desktop-лицензия не разрешает подключение на сайт. Купить webfont-лицензию (проверить лимит просмотров и кириллические начертания) или заменить на шрифт с OFL (слайд 18).</td></tr>
+        <tr><td class="n">2</td><td><span class="tag mid">При условии</span></td><td>Лицензия в порядке, но при подключении с серверов Google IP-адрес посетителя передаётся в США – решение суда Мюнхена 2022 года. Для сайта с покупателями из ЕС разместить шрифт на своём сервере, положить рядом файл лицензии OFL (слайд 20).</td></tr>
+        <tr><td class="n">3</td><td><span class="tag no">Нельзя</span></td><td>Поисковик не даёт права использования. Найти первоисточник и лицензию; в кадре человек – нужно согласие (ст. 152.1 ГК РФ). Проще организовать свою съёмку Веры.</td></tr>
+        <tr><td class="n">4</td><td><span class="tag mid">При условии</span></td><td>Лицензия подходит, но подпись не выполняет условие CC BY. Нужна формула: название – автор – источник – лицензия со ссылками (слайд 17).</td></tr>
+        <tr><td class="n">5</td><td><span class="tag no">Нельзя</span></td><td>Блог магазина помогает продавать – это коммерческое использование, NC запрещает. Заменить фото.</td></tr>
+        <tr><td class="n">6</td><td><span class="tag mid">При условии</span></td><td>На сайте можно. Для этикетки проверить ограничения стандартной лицензии royalty-free: лимит тиража, использование на товаре для перепродажи. Часто для упаковки нужна расширенная лицензия.</td></tr>
+        <tr><td class="n">7</td><td><span class="tag no">Нельзя</span></td><td>Сайт магазина – коммерческий проект, бесплатная версия только для личных проектов. Купить коммерческую лицензию и выполнить условие об атрибуции или заменить набор (слайд 15).</td></tr>
+        <tr><td class="n">8</td><td><span class="tag no">Нельзя</span></td><td>Видео Веры – в порядке. На музыку права у композитора, исполнителя и изготовителя записи; подписка на стриминг права размещения на сайте не даёт. Заменить на музыку с лицензией для коммерческого использования или убрать звук (слайд 21).</td></tr>
+        <tr><td class="n">9</td><td><span class="tag no">Нарушение</span></td><td>Единственное условие MIT – сохранить уведомление об авторских правах. Вернуть комментарий <code>/*! … */</code>, который сохраняется при сжатии (слайд 20).</td></tr>
+        <tr><td class="n">10</td><td><span class="tag mid">При условии</span></td><td>Для второго сайта – вторая лицензия. Демо-фото внутри темы могут распространяться по своим условиям: проверить, разрешено ли их использование на реальном сайте, иначе заменить (слайд 19).</td></tr>
+      </table>
+      <p>Самые опасные ошибки – 3 и 8: найти правообладателя и получить разрешение задним числом труднее всего, а претензии по фото и музыке встречаются чаще других. Хорошо, если группа аргументирует свой выбор иначе – оцениваем аргументацию.</p>
+      <p>Пример строки таблицы лицензий: «Фото кружек – Wikimedia Commons – CC BY 4.0 – указать автора по формуле, подпись под фото – скриншот страницы файла с лицензией, дата загрузки».</p>
+    </div>
+    
+  </article>
+
+  <!-- КЕЙС 4 -->
+  <article class="case" id="case4">
+    <div class="case-top"><div class="case-no">4</div><div><div class="kicker">Товарные знаки · недобросовестная конкуренция</div><h3>Название «Глина» и сайт-двойник</h3></div></div>
+    <p>Вера решила зарегистрировать товарный знак «Глина» и в следующем году открыть при мастерской кофейню. Марина сделала условную проверку по открытым реестрам ФИПС. Номера и правообладатели вымышлены.</p>
+    <table>
+      <tr><th>Знак</th><th>Классы МКТУ</th><th>Правообладатель</th></tr>
+      <tr><td>ГЛИНА</td><td>19 – неметаллические строительные материалы</td><td>ООО «Кирпичный двор»</td></tr>
+      <tr><td>ГЛИНЯНЫЙ ДОМ</td><td>21 – посуда, изделия из керамики; 35 – продажа</td><td>ООО «Гончарня»</td></tr>
+      <tr><td>ГЛИНА.ART</td><td>41 – обучение, мастер-классы</td><td>ИП Сидоров</td></tr>
+    </table>
+    <p>Через месяц появились два новых сайта.</p>
+    <ul>
+      <li><b>«Глинна»</b> – та же терракотовая шапка и кремовый фон, такая же компоновка главной страницы, кувшин в логотипе нарисован заново, но той же формы. Название отличается одной буквой.</li>
+      <li><b>«Пиала»</b> – тоже минималистичный сайт с крупными фото посуды на светлом фоне, но своя палитра (серо-зелёная), свой логотип и своё название.</li>
+    </ul>
+    <p>А Вера просит Марину: «Сделай сайт кофейни как у известной сети кофеен – зелёный круглый логотип и такой же шрифт, людям это нравится».</p>
+    <div class="q"><b class="t">Вопросы</b><ol>
+      <li>Какие классы МКТУ нужны Вере сейчас и с учётом кофейни?</li>
+      <li>Оцените риск по каждому знаку из таблицы. Есть ли проблема с самим словом «Глина» для керамической посуды?</li>
+      <li>«Глинна» и «Пиала»: вдохновение или двойник? На какое основание может опереться Вера?</li>
+      <li>Что Марина должна ответить на просьбу о сайте кофейни и что предложить взамен?</li>
+    </ol></div>
+    
+    <div class="tnote"><span class="tl">Ключ к кейсу 4</span>
+      <h4>1. Классы</h4>
+      <p>21 – посуда и изделия из керамики; 35 – розничная продажа и продвижение; 41 – мастер-классы (обучение); для кофейни – 43 (услуги общественного питания). Пекарне в лекции нужны были 30, 35, 43 (слайд 29) – полезно сравнить.</p>
+      <h4>2. Риски</h4>
+      <table>
+        <tr><th>Знак</th><th>Риск</th><th>Комментарий</th></tr>
+        <tr><td>ГЛИНА, 19 класс</td><td><span class="tag ok">Ниже</span></td><td>Обозначение то же, но товары другие (стройматериалы). Однородность окончательно оценивает эксперт.</td></tr>
+        <tr><td>ГЛИНЯНЫЙ ДОМ, 21 и 35</td><td><span class="tag mid">Средний</span></td><td>Товары те же, обозначения похожи только частично (общий корень). Сходство до степени смешения оценивает эксперт.</td></tr>
+        <tr><td>ГЛИНА.ART, 41</td><td><span class="tag no">Высокий</span></td><td>Те же услуги – мастер-классы, основной словесный элемент совпадает.</td></tr>
+      </table>
+      <p>Подводный камень, которого нет в лекции явно. Слово «глина» для керамической посуды указывает на материал, то есть характеризует товар. По п. 1 ст. 1483 ГК РФ такие обозначения не обладают различительной способностью и не регистрируются как самостоятельный элемент. Возможные решения – комбинированный знак с оригинальным изобразительным элементом (где слово может быть неохраняемым элементом) или другое, более оригинальное название. Если группа сама вышла на этот вывод, это повод для дополнительного балла.</p>
+      <p>Главный вывод – как в слайде 29: проверять название нужно до того, как нарисован логотип и заказаны вывеска и упаковка.</p>
+      <h4>3. Двойник или вдохновение</h4>
+      <p>«Глинна» – двойник: по отдельности ничего не скопировано буквально, но совокупность цвета, компоновки, формы логотипа и почти совпадающего названия может вызвать смешение. Основание – ст. 14.6 Закона «О защите конкуренции» (слайды 30-31). Если у Веры будет зарегистрирован знак, дополнительно – нарушение прав на товарный знак. «Пиала» – вдохновение: общий приём минимализма и крупных фото, всё конкретное – своё. Тест: может ли покупатель перепутать сайты.</p>
+      <h4>4. Ответ Вере</h4>
+      <p>Повторение узнаваемого сочетания элементов известной сети – риск по ст. 14.6 и по товарному знаку сети; «такой же шрифт» ещё и требует проверки лицензии. Марина может предложить своё решение, которое передаёт то же настроение: свой знак, своя палитра, общий приём (например, тёплый минимализм) без узнаваемых элементов.</p>
+    </div>
+    
+  </article>
+
+  <!-- КЕЙС 5 -->
+  <article class="case" id="case5">
+    <div class="case-top"><div class="case-no">5</div><div><div class="kicker">Требования к сайту</div><h3>Страница записи на мастер-класс</h3></div></div>
+    <p>Перед вами макет страницы записи и рекламный баннер для соцсетей. Найдите не менее 8 нарушений требований о персональных данных, рекламе, русском языке и доступности. Для каждого укажите норму и как исправить. Оформите ответ таблицей: № – что не так – норма – исправление.</p>
+
+    <div class="mock-wrap">
+      <div>
+        <div class="mock" aria-label="Учебный макет страницы с ошибками">
+          <div class="bar"><span></span><span></span><span></span> glina-studio.example/workshops</div>
+          <div class="g-head">
+            <div class="g-logo"><i></i>Глина</div>
+            <div class="g-nav"><span>Workshops</span><span>Shop</span><span>About</span><span class="mk">1</span></div>
+          </div>
+          <div class="g-pop">−10% на первый мастер-класс<span class="x">✕</span><span class="mk">8</span></div>
+          <div class="g-hero">
+            <div>
+              <p class="g-h">Гончарный круг для начинающих</p>
+              <p style="margin:0;font-size:13px">3 часа, все материалы и обжиг включены. Группа до 6 человек.</p>
+              <div class="g-dates"><span class="g-date">14 дек</span><span class="g-date">21 дек <s>Sold out</s></span><span class="g-date">28 дек</span></div>
+            </div>
+            <div class="g-photo"></div>
+          </div>
+          <div class="g-form">
+            <div class="fh">Запись на мастер-класс</div>
+            <div class="g-row">
+              <div class="g-in">Ваше имя</div>
+              <div class="g-in err">+7 (9__) ___-__-__</div>
+            </div>
+            <div class="g-row">
+              <div class="g-in">E-mail</div>
+              <div class="g-in">Имя ребёнка (для детской группы)</div>
+            </div>
+            <div style="font-size:12px;margin:-2px 0 4px"><span class="mk">6</span> подсказки <span class="mk">7</span> рамка телефона <span class="mk">5</span> поле «Имя ребёнка»</div>
+            <div class="g-check"><span class="g-box">✓</span><span>Я принимаю условия оферты и даю согласие на обработку персональных данных<span class="mk">2</span><span class="mk">3</span><span class="mk">4</span></span></div>
+            <span class="g-btn">Sign up</span>
+          </div>
+          <div class="g-reviews">
+            <div class="g-rev"><span class="g-ava"></span><span><b>Ольга Кравец</b><br>«Лучший подарок себе!» Фото с занятия</span></div>
+            <div class="g-rev"><span class="g-ava"></span><span><b>Илья Петров</b><br>«Сделал чашку сам». Фото с занятия<span class="mk">10</span></span></div>
+          </div>
+          <div class="g-cookie"><span>Мы используем cookies, чтобы сайт работал лучше. <span class="set">настройки</span></span><span class="acc">Принять все</span><span class="mk">11</span></div>
+        </div>
+        <div class="codebox">&lt;!-- фрагмент кода страницы --&gt;<br>&lt;img src="IMG_4471.jpg" alt="IMG_4471.jpg"&gt; <span class="mk">9</span></div>
+      </div>
+      <div>
+        <div class="adban">
+          <span class="mark">Реклама · ИП Ковалёва В. А. · erid: 2VtzqwXXXXX</span>
+          <span class="cta">Записаться</span>
+          <div class="vase"></div>
+          <div class="ah">Гончарный круг<br>за 3 часа</div>
+          <div class="as">Мастерская «Глина», суббота</div>
+        </div>
+        <p class="cap">Рекламный баннер 300 × 250 для соцсетей после адаптации макета. Токен условный. <span class="mk">12</span></p>
+        <div class="box warn" style="font-size:14px">Подсказка. Посмотрите на макет глазами четырёх проверяющих: юриста по персональным данным, человека с нарушением зрения, покупателя, не знающего английского, и специалиста по маркировке рекламы.</div>
+      </div>
+    </div>
+
+    <div class="q"><b class="t">Вопросы</b><ol>
+      <li>Найдите не менее 8 нарушений, укажите норму и способ исправления.</li>
+      <li>Нарисуйте или опишите исправленный блок согласий под формой.</li>
+      <li>Какие из нарушений касаются только покупателей из ЕС, а какие – всех посетителей?</li>
+    </ol></div>
+    
+    <div class="tnote"><span class="tl">Ключ к кейсу 5 – 12 пунктов, номера совпадают с метками на макете</span>
+      <table>
+        <tr><th>№</th><th>Что не так</th><th>Норма</th><th>Исправление</th></tr>
+        <tr><td class="n">1</td><td>Меню, кнопка «Sign up», метка «Sold out» на английском</td><td>168-ФЗ, с 1 марта 2026</td><td>«Мастер-классы», «Магазин», «О нас», «Записаться», «Мест нет». Английский – только вторым, равнозначным дублем</td></tr>
+        <tr><td class="n">2</td><td>Согласие на обработку ПД объединено с офертой</td><td>ст. 9 152-ФЗ в ред. 156-ФЗ, с 1 сентября 2025</td><td>Отдельный чекбокс для согласия и отдельный для оферты</td></tr>
+        <tr><td class="n">3</td><td>Галочка стоит заранее</td><td>ст. 9 152-ФЗ – согласие сознательное и однозначное</td><td>Пустые чекбоксы, отметку ставит пользователь</td></tr>
+        <tr><td class="n">4</td><td>Нет ссылок на текст согласия и политику обработки ПД</td><td>ст. 9, ст. 18.1 152-ФЗ</td><td>Ссылка на текст согласия рядом с чекбоксом, политика доступна с сайта</td></tr>
+        <tr><td class="n">5</td><td>Поле «Имя ребёнка» – данные другого человека</td><td>ст. 3 152-ФЗ</td><td>Для обсуждения: нужно ли поле; если нужно – учесть в тексте согласия, которое даёт законный представитель</td></tr>
+        <tr><td class="n">6</td><td>Подсказки #C4C4C4 на белом – контраст около 1,7:1</td><td>WCAG 2.2 AA – не менее 4,5:1</td><td>Темнее, например #5A5F69 (около 6,4:1); подписи полей над полями</td></tr>
+        <tr><td class="n">7</td><td>Ошибка телефона показана только красной рамкой</td><td>WCAG – смысл не только цветом</td><td>Текст ошибки: «Введите номер полностью»</td></tr>
+        <tr><td class="n">8</td><td>Крестик всплывающего окна 16 × 16</td><td>WCAG 2.2 AA – не менее 24 × 24</td><td>Увеличить область нажатия (AAA – 44 × 44)</td></tr>
+        <tr><td class="n">9</td><td><code>alt="IMG_4471.jpg"</code></td><td>WCAG – альтернативный текст</td><td>«Участница мастер-класса формует чашу на гончарном круге»</td></tr>
+        <tr><td class="n">10</td><td>Отзывы с полными именами и фото участников</td><td>152-ФЗ – отдельное согласие на распространение; ст. 152.1 ГК РФ – изображение человека</td><td>Получить согласия участников или сократить до имени и инициала без фото</td></tr>
+        <tr><td class="n">11</td><td>Cookie-баннер: яркая «Принять все», мелкие «настройки», кнопки отказа нет</td><td>GDPR ст. 7, ePrivacy; практика CNIL</td><td>Кнопки «Принять» и «Отклонить» одинаково заметны, настройки отдельно</td></tr>
+        <tr><td class="n">12</td><td>Кнопка «Записаться» перекрыла строку маркировки</td><td>ст. 18.1 38-ФЗ «О рекламе»</td><td>Заложить место под маркировку в сетке каждого формата; кнопку перенести вниз</td></tr>
+      </table>
+      <p>Вопрос 3. Пункт 11 – требование европейского права, актуальное из-за покупателей из ЕС; в России отдельного закона о cookie-баннерах нет, но cookies в сочетании с другими данными могут быть персональными данными. Пункты 1-4, 10, 12 – российские требования для всех. Пункты 6-9 – WCAG: в ЕС для интернет-магазинов действует Европейский акт о доступности, в России – ориентир хорошей практики.</p>
+      <p>Исправленный блок согласий: два пустых чекбокса – «Даю согласие на обработку персональных данных» (ссылка на текст согласия) и «Принимаю условия оферты» (ссылка на оферту); кнопка «Записаться» активна после отметки обоих.</p>
+    </div>
+    
+  </article>
+
+  <!-- КЕЙС 6 -->
+  <article class="case" id="case6">
+    <div class="case-top"><div class="case-no">6</div><div><div class="kicker">Договор · защита работы</div><h3>Сайт работает, последний этап не оплачен</h3></div></div>
+    <p>Марина сдала макеты сайта, разработчик Веры сверстал по ним сайт, и он уже работает. Последний платёж – 40 000 рублей – Вера не перевела: «Права и так наши, сайт сделан». До запуска сайта Марина выложила макеты в портфолио на Behance, и Вера недовольна. Ещё через месяц Марина находит свою иллюстрацию № 3 из «Северных птиц» (кейс 2) на сайте другого магазина посуды.</p>
+    <p>Разберите ситуацию для двух вариантов договора.</p>
+    <div class="contract"><span class="cn">Договор А, п. 4.1-4.2</span>Исполнитель отчуждает Заказчику исключительное право на Макет в полном объёме. Исключительное право переходит к Заказчику в момент полной оплаты работ.</div>
+    <div class="contract"><span class="cn">Договор Б, п. 4.1</span>Исполнитель отчуждает Заказчику исключительное право на Макет в полном объёме.</div>
+    <p style="margin-top:8px">Пункта о портфолио нет ни в одном из договоров.</p>
+    <div class="q"><b class="t">Вопросы</b><ol>
+      <li>У кого исключительное право на макет и иллюстрации по договору А и по договору Б?</li>
+      <li>Что Марина может требовать от Веры в каждом случае?</li>
+      <li>Правомерно ли Марина разместила макеты в портфолио до запуска?</li>
+      <li>Кто и как должен действовать в отношении магазина, скопировавшего иллюстрацию? Перечислите шаги и доказательства.</li>
+    </ol></div>
+    
+    <div class="tnote"><span class="tl">Ключ к кейсу 6</span>
+      <table>
+        <tr><th></th><th>Договор А</th><th>Договор Б</th></tr>
+        <tr><td>Правообладатель</td><td>Марина: оплаты не было, право не перешло</td><td>Вера: момент не указан, право перешло при заключении договора (п. 4 ст. 1234 ГК РФ)</td></tr>
+        <tr><td>Требования к Вере</td><td>Долг по договору и, поскольку сайт работает без разрешения правообладателя, компенсация от 10 тыс. до 5 млн рублей по усмотрению суда вместо убытков (ст. 1301, 1252)</td><td>Только долг по договору</td></tr>
+        <tr><td>Портфолио</td><td>Марина – правообладатель, формально может. Но показ до запуска раскрывает проект заказчика – вопрос деловой этики и доверия</td><td>Право у Веры, условия о портфолио нет – без разрешения формально нельзя (слайд 44)</td></tr>
+        <tr><td>Копирование иллюстрации</td><td>Действует Марина как правообладатель</td><td>Действует Вера; Марина передаёт ей доказательства</td></tr>
+      </table>
+      <p>Шаги при копировании (слайды 49-50): зафиксировать нарушение – нотариальный осмотр страницы, копия в веб-архиве; собрать доказательства авторства – журнал запросов и версий из кейса 2, исходники с датами, публикация на Behance; направить претензию (по п. 5.1 ст. 1252 ГК РФ претензионный порядок во многих случаях обязателен); пожаловаться площадке или хостингу; при отказе – суд, компенсация по ст. 1301.</p>
+      <p>Главный вывод – одна строка о моменте перехода права меняет исход спора. Портфолио нужно прописывать в договоре отдельно, с датой – после запуска сайта.</p>
+      <p>Для обсуждения. В варианте А студенты иногда предлагают «отключить сайт Веры». Важно подчеркнуть, что дизайнер действует через претензию и суд, а не самостоятельно.</p>
+    </div>
+    
+  </article>
+</section>
+
+<!-- ============ ЗАДАНИЯ ============ -->
+<section class="part" id="tasks">
+  <div class="part-head">
+    <div><div class="kicker">Часть 3 · 55-85 минута</div><h2>Практические задания</h2>
+    <p class="lead">Три задания: договор, короткие правки «редактора» и аудит своего проекта.</p></div>
+    <div class="time"><div class="min">30</div><div class="lbl">минут</div></div>
+  </div>
+
+  <!-- 3.1 -->
+  <article class="case" id="task1">
+    <div class="case-top"><div class="case-no">3.1</div><div><div class="kicker">Пары · 12 минут</div><h3>Перепишите договор</h3></div></div>
+    <button class="btn small" data-timer="12" data-name="Задание 3.1">Таймер 12 мин</button>
+    <p style="margin-top:12px">Вера прислала Марине свой вариант договора на дизайн сайта кофейни. Найдите проблему в каждом пункте и предложите свою формулировку. Помните о восьми условиях из лекции (слайд 46): какие из них в договоре вообще отсутствуют?</p>
+    <div class="contract"><span class="cn">1.1</span>Исполнитель разрабатывает для Заказчика дизайн сайта.</div>
+    <div class="contract"><span class="cn">2.1</span>Заказчик предоставляет Исполнителю фотографии и тексты для сайта.</div>
+    <div class="contract"><span class="cn">3.1</span>Исполнитель вносит правки до полного удовлетворения Заказчика.</div>
+    <div class="contract"><span class="cn">4.1</span>Исполнитель передаёт Заказчику все права на дизайн.</div>
+    <div class="contract"><span class="cn">4.2</span>Исполнитель отказывается от авторства и не вправе упоминать работу где-либо.</div>
+    <div class="contract"><span class="cn">5.1</span>Шрифты и изображения Исполнитель подбирает на своё усмотрение.</div>
+    
+    <div class="tnote"><span class="tl">Ключ к заданию 3.1 – учебные формулировки</span>
+      <table>
+        <tr><th>Пункт</th><th>Проблема</th><th>Модельная формулировка</th></tr>
+        <tr><td class="n">1.1</td><td>Не определён результат: что сдаётся, в каком виде</td><td>«Исполнитель разрабатывает и передаёт Заказчику дизайн-макеты шести страниц сайта в версиях для экранов шириной 1440 и 375 пикселей, UI-кит и исходные файлы в формате Figma (далее – Макет)».</td></tr>
+        <tr><td class="n">2.1</td><td>Нет гарантий и ответственности за материалы заказчика</td><td>«Заказчик гарантирует наличие у него прав на переданные Исполнителю тексты, фотографии и иные материалы, а также согласий изображённых лиц. Ответственность за нарушение прав третьих лиц в отношении этих материалов несёт Заказчик».</td></tr>
+        <tr><td class="n">3.1</td><td>Бесконечные правки, нет приёмки</td><td>«В стоимость входят две итерации правок по каждому этапу; каждая следующая оплачивается отдельно в размере ___ рублей. Заказчик в течение 5 рабочих дней подписывает акт приёмки или направляет мотивированный отказ».</td></tr>
+        <tr><td class="n">4.1</td><td>«Передаёт все права» – прямо не сказано, что исключительное право отчуждается в полном объёме, поэтому по п. 3 ст. 1233 договор может быть признан лицензионным; кроме того, личные неимущественные права передать нельзя</td><td>«Исполнитель отчуждает Заказчику исключительное право на Макет в полном объёме».</td></tr>
+        <tr><td class="n">–</td><td>Нет момента перехода права</td><td>«Исключительное право переходит к Заказчику в момент полной оплаты работ».</td></tr>
+        <tr><td class="n">4.2</td><td>Отказ от авторства ничтожен (п. 1 ст. 1265 ГК РФ); нет условия о портфолио</td><td>Пункт исключить. Вместо него: «Исполнитель вправе размещать Макет в портфолио с указанием своего имени после запуска сайта Заказчика».</td></tr>
+        <tr><td class="n">5.1</td><td>Неясно, кто покупает лицензии и на чьё имя</td><td>«Лицензии на шрифты и изображения приобретает Заказчик на своё имя по согласованному перечню. Исполнитель передаёт Заказчику таблицу ресурсов с указанием лицензий и ограничений».</td></tr>
+      </table>
+      <p>Отсутствуют полностью: момент перехода прав и передача исходников (частично закрыто в 1.1), условие о портфолио. Подчеркните, что формулировки учебные, реальный договор проверяет юрист (слайд 47).</p>
+    </div>
+    
+  </article>
+
+  <!-- 3.2 -->
+  <article class="case" id="task2">
+    <div class="case-top"><div class="case-no">3.2</div><div><div class="kicker">Индивидуально · 8 минут</div><h3>Пять минут редактора</h3></div></div>
+    <button class="btn small" data-timer="8" data-name="Задание 3.2">Таймер 8 мин</button>
+    <p style="margin-top:12px">Выполните пункты а-в. Пункт г – для тех, кто успел.</p>
+
+    <h4>а) Подпись под фото по CC BY</h4>
+    <p>Фото «Утренний обжиг», автор Сергей Ким, опубликовано на Wikimedia Commons, лицензия CC BY 4.0. Составьте правильную подпись и объясните, что не так с вариантами «Фото: Wikimedia», «Источник: Яндекс Картинки», «Фото из интернета».</p>
+
+    <h4>б) Тексты интерфейса на русском</h4>
+    <p>Перепишите: <code>Sale</code>, <code>Sign up</code>, <code>Sold out</code>, <code>Gift card</code>, <code>Add to cart</code>, <code>Workshops</code>, <code>Free delivery</code>, <code>Handmade</code>, <code>Онлайн-оплата</code>. Какое из них можно оставить как есть? Когда можно оставить на сайте написание <code>Glina</code>?</p>
+
+    <h4>в) Альтернативный текст</h4>
+    <p>Напишите значение <code>alt</code> для изображений: 1) фото синей кружки с потёками глазури на льняной салфетке; 2) декоративный орнамент-разделитель между блоками; 3) иконка корзины без подписи, которая служит кнопкой; 4) фото Веры, которая формует чашу на гончарном круге.</p>
+
+    <h4>г) Место для маркировки рекламы</h4>
+    <p>Где разместить строку «Реклама · рекламодатель · erid» в форматах 728 × 90, 300 × 250 и 1080 × 1920 (истории)? Нарисуйте схему.</p>
+    
+    <div class="tnote"><span class="tl">Ключ к заданию 3.2</span>
+      <h4>а)</h4>
+      <p>«Утренний обжиг» / фото: Сергей Ким / Wikimedia Commons / CC BY 4.0 – название ведёт на страницу фото, имя – на страницу автора, лицензия – на её текст. «Фото: Wikimedia» приписывает авторство площадке; «Яндекс Картинки» – поисковик, а не источник; «Фото из интернета» не называет автора (слайд 17).</p>
+      <h4>б)</h4>
+      <p>Распродажа; Записаться; Мест нет (для мастер-класса) или Распродано (для товара); Подарочный сертификат; В корзину; Мастер-классы; Бесплатная доставка; Ручная работа. «Онлайн-оплата» можно оставить: «онлайн» есть в нормативных словарях. <code>Glina</code> – только если зарегистрирован товарный знак именно в таком написании (слайды 39-40).</p>
+      <h4>в)</h4>
+      <p>1) «Синяя кружка с потёками глазури на льняной салфетке». 2) <code>alt=""</code> – декоративное изображение программа экранного доступа должна пропустить. 3) «Корзина» – описывается действие, а не рисунок. 4) «Вера Ковалёва формует чашу на гончарном круге». Частая ошибка – начинать с «Изображение…» или «Фото…»: программа и так сообщает, что это изображение.</p>
+      <h4>г)</h4>
+      <p>728 × 90 – одной строкой в верхнем углу; 300 × 250 – сверху над заголовком; истории – в верхней части, но ниже интерфейса площадки (имя аккаунта, кнопки). Во всех форматах строка не перекрывается другими элементами (слайд 38).</p>
+    </div>
+    
+  </article>
+
+  <!-- 3.3 -->
+  <article class="case" id="own">
+    <div class="case-top"><div class="case-no">3.3</div><div><div class="kicker">Индивидуально или в паре · 10 минут</div><h3>Мой проект: аудит по чек-листу</h3></div></div>
+    <button class="btn small" data-timer="10" data-name="Задание 3.3">Таймер 10 мин</button>
+    <p style="margin-top:12px">Возьмите свой проект (если его нет – макет из кейса 5). Пройдите по чек-листу из лекции и начните таблицу лицензий. Ответы сохраняются в этом браузере; кнопка «Печать / PDF» сохранит результат файлом.</p>
+    <p><label>Проект: <input id="projName" style="font:inherit;border:1px solid var(--line);border-radius:6px;padding:5px 8px;width:60%" placeholder="Название проекта"></label></p>
+    <table class="check-table" id="checkTable">
+      <tr><th>№</th><th>Пункт чек-листа</th><th>Статус</th><th>Что сделать</th></tr>
+    </table>
+
+    <h4>Таблица ресурсов и лицензий</h4>
+    <table class="lic" id="licTable">
+      <tr><th>Ресурс</th><th>Источник</th><th>Лицензия</th><th>Ограничения</th><th>Подтверждение (файл, дата)</th><th></th></tr>
+    </table>
+    <div class="toolbar"><button class="btn small" id="addRow">+ Строка</button><button class="btn small ghost" id="printBtn">Печать / PDF</button><button class="btn small ghost" id="clearOwn">Очистить</button></div>
+    
+    <div class="tnote"><span class="tl">Преподавателю</span>
+      <p>За 10 минут студент успевает пройти чек-лист и заполнить 3-5 строк таблицы. Полное заполнение – часть домашнего задания. В последние 2 минуты спросите 2-3 студентов: какой пункт чек-листа оказался самым проблемным в их проекте. По опыту чаще всего это шрифты (desktop-лицензия на сайте), фото из поиска и отсутствие условия о моменте перехода прав в договоре.</p>
+      <p>Если в проекте нет форм, рекламы или договора, студент отмечает «не относится» – это тоже результат: он понимает, к каким проектам относится каждый пункт.</p>
+    </div>
+    
+  </article>
+</section>
+
+<!-- ============ ИТОГИ ============ -->
+<section class="part" id="finish">
+  <div class="part-head">
+    <div><div class="kicker">Часть 4 · 85-90 минута</div><h2>Итоги и домашнее задание</h2></div>
+    <div class="time"><div class="min">5</div><div class="lbl">минут</div><button class="btn small" data-timer="5" data-name="Итоги">Таймер</button></div>
+  </div>
+  <h3>Три вопроса для рефлексии</h3>
+  <ol>
+    <li>Что из сегодняшнего занятия вы проверите первым в своём следующем проекте?</li>
+    <li>Какая ошибка показалась вам самой неочевидной?</li>
+    <li>Какой вопрос остался без ответа?</li>
+  </ol>
+  <h3>Домашнее задание</h3>
+  <ol>
+    <li>Дозаполнить таблицу ресурсов и лицензий своего проекта: все шрифты, изображения, иконки, код. В последней колонке – конкретный файл и дата.</li>
+    <li>Составить от имени Марины претензию магазину, скопировавшему иллюстрацию № 3 (кейсы 2 и 6, вариант договора А). Объём – до одной страницы. Четыре части: кто и кому пишет; что нарушено и где; доказательства авторства и нарушения; требования и срок.</li>
+  </ol>
+  
+  <div class="tnote"><span class="tl">Критерии проверки претензии</span>
+    <table>
+      <tr><th>Критерий</th><th>Баллы</th></tr>
+      <tr><td>Есть все четыре части (слайд 50)</td><td>0-2</td></tr>
+      <tr><td>Нарушение описано конкретно: какая работа, адрес страницы, дата обнаружения</td><td>0-2</td></tr>
+      <tr><td>Перечислены доказательства: протокол осмотра, журнал и исходники с датами, публикация в портфолио</td><td>0-2</td></tr>
+      <tr><td>Требования и срок сформулированы со ссылкой на ст. 1301 ГК РФ</td><td>0-2</td></tr>
+      <tr><td>Деловой тон без угроз и эмоций; указан способ отправки, позволяющий доказать её</td><td>0-2</td></tr>
+    </table>
+    <p>Типичная ошибка – претензия от имени Веры. При договоре А право осталось у Марины, поэтому претензию направляет она.</p>
+  </div>
+  
+</section>
+
+</main>
+<footer>Учебный материал к лекции «Право в веб-дизайне». Не является юридической консультацией. Нормы – по состоянию на ноябрь 2026 года. Шрифт Golos Text используется, если установлен на компьютере; внешние шрифты страница не загружает.</footer>
+
+<div id="timer" role="timer" aria-live="polite">
+  <div class="tt" id="tName">Таймер</div>
+  <div class="tv" id="tVal">00:00</div>
+  <button id="tPause">Пауза</button><button id="tStop">Закрыть</button>
+</div>
+
+<script>
+const TEACHER = document.body.classList.contains('teacher');
+
+/* ---------- КВИЗ ---------- */
+const QUIZ = [
+ {q:"Дизайнер вчера закончил макет в Figma, никуда его не отправлял и не регистрировал. Охраняется ли макет авторским правом?",
+  o:["Нет, нужна регистрация в Роспатенте","Да, с момента создания","Только после публикации","Только если на макете стоит знак ©"],a:1,
+  e:"Авторское право возникает автоматически в момент создания (п. 4 ст. 1259 ГК РФ), знак © не обязателен (ст. 1271). Слайд 5."},
+ {q:"Что из перечисленного охраняется авторским правом?",
+  o:["Идея оформить сайт как каталог старых открыток","Терракотовая цветовая гамма","Конкретная иллюстрация кувшина на главной странице","Карусель товаров"],a:2,
+  e:"Идеи, стиль, цвет и типовые элементы интерфейса не охраняются (п. 5 ст. 1259). Охраняется конкретное воплощение. Слайды 6-7."},
+ {q:"В договоре написано: «Заказчик вправе использовать Макет на своём сайте». Что получил заказчик?",
+  o:["Исключительное право на макет","Лицензию на использование макета только на сайте","Все права, раз он оплатил работу","Право указать автором себя"],a:1,
+  e:"Без прямого указания на отчуждение договор считается лицензионным (п. 3 ст. 1233), а не названные способы использования не предоставлены (п. 1 ст. 1235). Слайд 10."},
+ {q:"Какое право автора нельзя передать по договору?",
+  o:["Право использовать макет на упаковке","Право авторства","Право разрешать использование другим","Исключительное право"],a:1,
+  e:"Право авторства, право на имя и на неприкосновенность неотчуждаемы (ст. 1265, 1266 ГК РФ). Слайд 8."},
+ {q:"Можно ли поставить фото с лицензией CC BY-NC в блог интернет-магазина, если правильно указать автора?",
+  o:["Да, подписи достаточно","Нет: блог магазина – коммерческое использование","Да, если фото не изменять","Да, если блог бесплатный для читателей"],a:1,
+  e:"NC разрешает только некоммерческое использование, а блог, который помогает продавать, – коммерческое. Слайды 16-17."},
+ {q:"Дизайнер купил desktop-лицензию шрифта. Что она разрешает?",
+  o:["Подключить шрифт на сайт через @font-face","Использовать шрифт в макетах, печати и картинках с текстом","Встроить шрифт в мобильное приложение","Всё перечисленное"],a:1,
+  e:"Для сайта нужна webfont-лицензия, для приложения – app-лицензия. Desktop-лицензия на сайте – типичная ошибка. Слайд 18."},
+ {q:"Библиотека галереи распространяется по лицензии MIT. Что обязательно сделать?",
+  o:["Открыть исходный код всего сайта","Сохранить уведомление об авторских правах и текст лицензии","Купить коммерческую лицензию","Ничего, MIT не ставит условий"],a:1,
+  e:"MIT разрешает коммерческое использование при условии сохранения уведомления. Открывать свой код требует GPL, а не MIT. Слайды 19-20."},
+ {q:"С какого момента охраняется товарный знак?",
+  o:["С момента создания логотипа","После регистрации в Роспатенте","После первой продажи товара","После публикации логотипа на сайте"],a:1,
+  e:"Товарный знак охраняется только после регистрации (ст. 1477 ГК РФ), свидетельство действует 10 лет с даты подачи заявки и продлевается (ст. 1491). Слайды 25, 28."},
+ {q:"Какой вариант согласия на обработку персональных данных соответствует требованиям с 1 сентября 2025 года?",
+  o:["Одна заранее отмеченная галочка «Согласен с офертой и обработкой данных»","Отдельный пустой чекбокс со ссылкой на текст согласия","Фраза под кнопкой «Нажимая кнопку, вы соглашаетесь…»","Согласие внутри текста политики конфиденциальности"],a:1,
+  e:"Согласие оформляется отдельно от иной информации и документов (ст. 9 152-ФЗ в ред. 156-ФЗ), отметку ставит сам пользователь. Слайд 34."},
+ {q:"Какой минимальный контраст обычного текста требует WCAG 2.2 на уровне AA?",
+  o:["2:1","3:1","4,5:1","7:1"],a:2,
+  e:"4,5:1 для обычного текста; 3:1 допускается для крупного текста, 7:1 – уровень AAA. Слайды 41-42."},
+ {q:"Что должно быть на баннере интернет-рекламы в России?",
+  o:["Только логотип рекламодателя","Пометка «Реклама», сведения о рекламодателе и токен erid","Знак ©","QR-код на сайт"],a:1,
+  e:"Ст. 18.1 Федерального закона «О рекламе», действует с 1 сентября 2022 года. Слайд 37."},
+ {q:"Какой вариант кнопки соответствует требованиям о русском языке с 1 марта 2026 года?",
+  o:["«Sale»","«Сейл»","«Распродажа / Sale» – тем же шрифтом и размером","«SALE» в верхнем регистре"],a:2,
+  e:"Транслитерация не считается переводом. Русский текст идёт первым, иностранный – равнозначный дубль. Слайд 39."}
+];
+(function renderQuiz(){
+  const list=document.getElementById('quizList');
+  QUIZ.forEach((it,i)=>{
+    const li=document.createElement('li'); li.className='qq';
+    let h='<p>'+it.q+'</p>';
+    it.o.forEach((o,j)=>{
+      const cls = TEACHER && j===it.a ? ' class="right"' : '';
+      h+='<label'+cls+'><input type="radio" name="q'+i+'" value="'+j+'"'+(TEACHER?' disabled':'')+'>'+'абвг'[j]+') '+o+'</label>';
+    });
+    h+='<div class="ex'+(TEACHER?' show':'')+'">'+it.e+'</div>';
+    li.innerHTML=h; list.appendChild(li);
+  });
+  const chk=document.getElementById('quizCheck');
+  if(chk){
+    chk.onclick=()=>{
+      let s=0;
+      QUIZ.forEach((it,i)=>{
+        const li=list.children[i];
+        const labels=li.querySelectorAll('label');
+        const sel=li.querySelector('input:checked');
+        labels.forEach(l=>l.classList.remove('right','wrong'));
+        labels[it.a].classList.add('right');
+        if(sel){ if(+sel.value===it.a) s++; else labels[+sel.value].classList.add('wrong'); }
+        li.querySelector('.ex').classList.add('show');
+      });
+      document.getElementById('quizScore').textContent='Результат: '+s+' из '+QUIZ.length;
+    };
+    document.getElementById('quizReset').onclick=()=>{
+      list.querySelectorAll('input').forEach(x=>x.checked=false);
+      list.querySelectorAll('label').forEach(l=>l.classList.remove('right','wrong'));
+      list.querySelectorAll('.ex').forEach(e=>e.classList.remove('show'));
+      document.getElementById('quizScore').textContent='';
+    };
+  }
+})();
+
+/* ---------- ТАЙМЕР ---------- */
+(function(){
+  const box=document.getElementById('timer'),val=document.getElementById('tVal'),nm=document.getElementById('tName'),pb=document.getElementById('tPause');
+  let left=0,iv=null,paused=false;
+  const fmt=s=>{const a=Math.abs(s);return (s<0?'−':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')};
+  function tick(){ if(paused) return; left--; val.textContent=fmt(left); box.classList.toggle('over',left<0); }
+  document.querySelectorAll('[data-timer]').forEach(b=>b.addEventListener('click',()=>{
+    left=+b.dataset.timer*60; nm.textContent=b.dataset.name; paused=false; pb.textContent='Пауза';
+    val.textContent=fmt(left); box.classList.remove('over'); box.style.display='block';
+    clearInterval(iv); iv=setInterval(tick,1000);
+  }));
+  pb.onclick=()=>{paused=!paused; pb.textContent=paused?'Дальше':'Пауза';};
+  document.getElementById('tStop').onclick=()=>{clearInterval(iv); box.style.display='none';};
+})();
+
+/* ---------- МОЙ ПРОЕКТ ---------- */
+(function(){
+  const CHECK=[
+    "Шрифты, фото и иконки – с лицензией, которая покрывает этот проект",
+    "Таблица ресурсов и лицензий передана заказчику",
+    "Для фото с людьми есть модельные релизы или согласия",
+    "Логотип проверен на сходство с зарегистрированными товарными знаками",
+    "В формах – отдельное согласие на обработку ПД, без заранее поставленных галочек",
+    "Cookie-баннер: отказ так же заметен, как согласие",
+    "В рекламных форматах предусмотрено место под маркировку",
+    "Тексты для потребителей – на русском языке",
+    "Проверены контраст, фокус и альтернативный текст",
+    "В договоре прописаны способ передачи прав, момент перехода и право на портфолио"
+  ];
+  const KEY='pravo-webdesign-practice-v1';
+  let st={name:'',check:{},note:{},rows:[]};
+  try{ const s=localStorage.getItem(KEY); if(s) st=Object.assign(st,JSON.parse(s)); }catch(e){}
+  const save=()=>{ try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){} };
+  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+  const pn=document.getElementById('projName'); pn.value=st.name; pn.oninput=()=>{st.name=pn.value;save();};
+  const ct=document.getElementById('checkTable');
+  CHECK.forEach((c,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td class="n">'+(i+1)+'</td><td>'+c+'</td><td><select data-i="'+i+'"><option value="">–</option><option>Да</option><option>Нет</option><option>Не относится</option><option>Не знаю</option></select></td><td><input data-n="'+i+'" value="'+esc(st.note[i])+'" placeholder="Действие"></td>';
+    ct.appendChild(tr);
+    const sel=tr.querySelector('select'); sel.value=st.check[i]||'';
+    sel.onchange=()=>{st.check[i]=sel.value;save();};
+    const inp=tr.querySelector('input'); inp.oninput=()=>{st.note[i]=inp.value;save();};
+  });
+
+  const lt=document.getElementById('licTable');
+  const ph=['Шрифт заголовков','Google Fonts','OFL','Нет','OFL.txt в папке fonts, 28.11.2026'];
+  function drawRows(){
+    lt.querySelectorAll('tr.r').forEach(r=>r.remove());
+    if(!st.rows.length) st.rows.push(['','','','','']);
+    st.rows.forEach((row,ri)=>{
+      const tr=document.createElement('tr'); tr.className='r';
+      tr.innerHTML=row.map((v,ci)=>'<td><input data-c="'+ci+'" value="'+esc(v)+'" placeholder="'+(ri===0?ph[ci]:'')+'"></td>').join('')+'<td><button class="del" title="Удалить строку">×</button></td>';
+      tr.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{st.rows[ri][+inp.dataset.c]=inp.value;save();});
+      tr.querySelector('.del').onclick=()=>{st.rows.splice(ri,1);save();drawRows();};
+      lt.appendChild(tr);
+    });
+  }
+  drawRows();
+  document.getElementById('addRow').onclick=()=>{st.rows.push(['','','','','']);save();drawRows();};
+  document.getElementById('printBtn').onclick=()=>window.print();
+  document.getElementById('clearOwn').onclick=()=>{
+    if(!window.confirm('Очистить чек-лист и таблицу?')) return;
+    st={name:'',check:{},note:{},rows:[]}; save();
+    pn.value=''; ct.querySelectorAll('select').forEach(s=>s.value=''); ct.querySelectorAll('input').forEach(s=>s.value=''); drawRows();
+  };
+})();
+</script>
+</body>
+</html>
